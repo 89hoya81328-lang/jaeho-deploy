@@ -1,0 +1,340 @@
+:root {
+    /* Color Variables */
+    --pastel-blue-light: #f0f4f8;
+    --pastel-blue: #aec6cf;
+    --pastel-blue-dark: #82a8be;
+    
+    --lavender-light: #f4f0f8;
+    --lavender: #e6e6fa;
+    --lavender-dark: #bbaed4;
+    
+    --pastel-green-light: #e8f5e9;
+    --pastel-green: #d0f0c0;
+    
+    --text-main: #333333;
+    --text-muted: #888888;
+    --border-color: #dddddd;
+    
+    --holiday-bg: #fce4e4;
+    --holiday-text: #d68787;
+    --weekend-bg: #fdfdfd;
+    --weekend-text: #aaaaaa;
+    
+    --bg-white: #ffffff;
+    --pink-line: #ffb6c1;
+    --blue-line: #87ceeb;
+
+    /* Column Widths */
+    --col-task: 280px;
+    --col-start: 130px;
+    --col-end: 130px;
+    --col-status: 100px;
+    --col-actions: 70px;
+}
+
+body, html {
+    margin: 0; 
+    padding: 0; 
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-white);
+}
+
+.app-container {
+    display: flex; 
+    flex-direction: column; 
+    height: 100vh; 
+    overflow: hidden;
+}
+
+/* Header Styles */
+.app-header {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 12px 24px; 
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-white);
+    flex-shrink: 0;
+}
+
+.app-header h1 {
+    font-size: 1.3rem; 
+    margin: 0 20px 0 0; 
+    color: var(--text-main);
+}
+.header-left, .header-right { 
+    display: flex; 
+    align-items: center; 
+    gap: 16px; 
+}
+.settings-group { 
+    display: flex; 
+    gap: 12px; 
+    font-size: 0.9rem; 
+    align-items: center; 
+    border-right: 1px solid var(--border-color); 
+    padding-right: 16px; 
+}
+.actions-group { 
+    display: flex; 
+    gap: 10px; 
+}
+
+/* Button Styles */
+.btn {
+    padding: 6px 14px; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-size: 0.9rem; 
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+.btn.primary { 
+    background: var(--pastel-blue); 
+    color: #fff; 
+}
+.btn.primary:hover { 
+    background: var(--pastel-blue-dark); 
+}
+.btn.secondary { 
+    background: var(--lavender); 
+    color: var(--text-main); 
+}
+.btn.secondary:hover { 
+    background: var(--lavender-dark); 
+}
+.btn-sm { 
+    padding: 4px 10px; 
+    font-size: 0.8rem; 
+}
+.btn-del { 
+    background: #ffebee; 
+    color: #d32f2f; 
+    border: 1px solid #ffcdd2; 
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.btn-del:hover {
+    background: #ffcdd2;
+}
+
+/* Form inputs in header */
+input[type="date"] {
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    outline: none;
+}
+input[type="date"]:focus {
+    border-color: var(--pastel-blue);
+}
+
+/* Gantt Container */
+.gantt-container {
+    flex: 1; 
+    overflow: auto; 
+    background: var(--bg-white);
+}
+
+/* Table Architecture */
+table {
+    border-collapse: separate; 
+    border-spacing: 0; 
+    min-width: 100%;
+    table-layout: fixed;
+}
+
+th, td {
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0;
+    white-space: nowrap;
+    text-align: center;
+    vertical-align: middle;
+    height: 38px;
+    box-sizing: border-box;
+}
+
+/* Sticky Headers & Data Columns */
+thead th { 
+    position: sticky; 
+    top: 0; 
+    background: var(--bg-white); 
+    z-index: 3; 
+    font-weight: 600; 
+    font-size: 0.85rem; 
+}
+
+/* Sticky Z-Index Hierarchy:
+   base cells: z-index implicit (0) 
+   sticky left cells (tasks): z-index 1
+   sticky top cells (days): z-index 2
+   intersection top-left headers: z-index 3
+*/
+
+/* Apply intersection properties dynamically via JS or specific classes */
+th.stick-header {
+    z-index: 4;
+    border-bottom: 2px solid var(--border-color);
+}
+th.th-task { left: 0; width: var(--col-task); }
+th.th-start { left: var(--col-task); width: var(--col-start); }
+th.th-end { left: calc(var(--col-task) + var(--col-start)); width: var(--col-end); }
+th.th-status { left: calc(var(--col-task) + var(--col-start) + var(--col-end)); width: var(--col-status); }
+th.th-actions { left: calc(var(--col-task) + var(--col-start) + var(--col-end) + var(--col-status)); width: var(--col-actions); border-right: 2px solid var(--border-color); }
+
+td.td-sticky {
+    position: sticky; 
+    background: var(--bg-white); 
+    z-index: 2; 
+    text-align: left;
+    padding: 0 8px;
+}
+td.td-task { left: 0; }
+td.td-start { left: var(--col-task); }
+td.td-end { left: calc(var(--col-task) + var(--col-start)); }
+td.td-status { left: calc(var(--col-task) + var(--col-start) + var(--col-end)); }
+td.td-actions { left: calc(var(--col-task) + var(--col-start) + var(--col-end) + var(--col-status)); border-right: 2px solid var(--border-color); text-align: center;}
+
+/* Inputs in sticky task area */
+td.td-sticky input, td.td-sticky select {
+    width: 100%; 
+    border: 1px solid transparent; 
+    padding: 6px 4px; 
+    box-sizing: border-box; 
+    background: transparent; 
+    font-family: inherit; 
+    font-size: 0.85rem; 
+    border-radius: 4px;
+}
+td.td-sticky input:focus, td.td-sticky select:focus, td.td-sticky input:hover {
+    border-color: var(--pastel-blue); 
+    outline: none; 
+    background: var(--bg-white);
+}
+td.td-task input { font-weight: 500; }
+
+/* Timeline Grid Headers */
+th.month-cell {
+    background: var(--lavender-light);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.month-header-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.month-header-wrapper span {
+    font-weight: 600;
+}
+
+.fold-btn {
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    background: #fff;
+    border-radius: 4px;
+    width: 24px;
+    height: 24px;
+    line-height: 22px;
+    text-align: center;
+    user-select: none;
+    transition: all 0.2s;
+}
+.fold-btn:hover {
+    background: var(--lavender);
+    color: var(--text-main);
+}
+
+th.day-header, td.day-cell {
+    width: 26px;
+    max-width: 26px;
+    min-width: 26px;
+    padding: 0;
+}
+th.day-header {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background-color: var(--bg-white);
+    border-bottom: 2px solid var(--border-color);
+}
+
+/* Timeline grid data classes */
+th.holiday, td.holiday { 
+    background-color: var(--holiday-bg) !important; 
+    color: var(--holiday-text) !important; 
+}
+th.weekend, td.weekend { 
+    background-color: var(--weekend-bg); 
+    color: var(--weekend-text); 
+}
+
+/* Active Gantt Bar Styles */
+td.active-day {
+    position: relative;
+}
+td.active-day::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    right: 0;
+    background-color: var(--pastel-blue);
+    z-index: 1;
+}
+
+/* For beautiful rounded corners on the task bars */
+td.active-day.active-start::after {
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    left: 4px;
+}
+td.active-day.active-end::after {
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    right: 4px;
+}
+/* For single day tasks */
+td.active-day.active-start.active-end::after {
+    left: 4px;
+    right: 4px;
+    border-radius: 12px;
+}
+
+/* Status Highlighting */
+tr.status-done td.td-sticky {
+    background-color: var(--pastel-green-light) !important;
+}
+tr.status-done td.active-day::after {
+    background-color: var(--pastel-green) !important;
+}
+tr.status-done select, tr.status-done input {
+    color: #2e7d32;
+}
+
+/* Vertical Guidelines */
+/* Thicker left border for the specific day column to "penetrate" timeline */
+th.col-today, td.col-today {
+    border-left: 2px solid var(--pink-line) !important;
+}
+th.col-custom, td.col-custom {
+    border-left: 2px solid var(--blue-line) !important;
+}
+
+/* Folded States */
+.col-hidden {
+    display: none !important;
+}

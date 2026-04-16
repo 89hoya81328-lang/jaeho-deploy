@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Buddy Gantt Chart</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <h1>Global Buddy 일정</h1>
+                <button id="add-task-btn" class="btn primary">업무 추가</button>
+            </div>
+            <div class="header-right">
+                <div class="settings-group">
+                    <label>오늘 날짜 열 (Pink): <input type="date" id="today-setting" title="수직 핑크 가이드라인이 표시될 기준 날짜입니다."></label>
+                    <label>지정일 날짜 열 (Blue): <input type="date" id="custom-setting"></label>
+                </div>
+                <div class="actions-group">
+                    <button id="export-btn" class="btn secondary">JSON 내보내기</button>
+                    <input type="file" id="import-file" style="display:none" accept=".json">
+                    <button id="import-btn" class="btn secondary">JSON 불러오기</button>
+                </div>
+            </div>
+        </header>
+        
+        <main class="gantt-container" id="gantt-container">
+            <table id="gantt-table">
+                <thead id="gantt-head">
+                    <!-- JS Injects Headers here -->
+                </thead>
+                <tbody id="gantt-body">
+                    <!-- JS Injects Tasks here -->
+                </tbody>
+            </table>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
